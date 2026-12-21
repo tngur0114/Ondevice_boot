@@ -1,7 +1,7 @@
 # 실습 : image to text
 from ollama import chat
 
-IMAGE_PATH = "imgs/img01.jpg"
+IMAGE_PATH = "imgs/sunflower.jpg"
 # MODEL_NAME = "gemma4:e2b"          # CPU·RAM 16GB에서 실행 가능 (4.6GB)
 MODEL_NAME = "dlasher/Qwen3-VL-2B-Instruct:IQ4_NL"   # RAM 8GB용 가벼운 비전 모델 (1.9GB)
 # MODEL_NAME = "qwen3.5:9b"

@@ -67,7 +67,7 @@ cd .\ollama_basic
 uv run .\hello.py
 ```
 
-![PowerShell에서 확인한 uv 0.14.0](./images/134620.png)
+![PowerShell에서 확인한 uv 0.14.0](./images/01_uv_version.png)
 
 - [pyproject.toml](./practice/pyproject.toml)에 필요한 패키지를 선언하고 `uv.lock`에 실제로 결정된 버전을 기록한다. `uv sync`는 이 설정에 맞춰 프로젝트의 `.venv`를 구성한다.
 - `uv run`은 가상환경을 따로 활성화하지 않아도 해당 프로젝트의 Python을 사용한다. VS Code에서는 **Python: Select Interpreter**로 `practice/.venv/Scripts/python.exe`를 선택한다.
@@ -82,7 +82,7 @@ ollama --version
 ollama
 ```
 
-![Ollama 0.40.25 실행 메뉴](./images/142315.png)
+![Ollama 0.40.25 실행 메뉴](./images/02_ollama_cli_menu.png)
 
 메뉴는 Esc로 닫는다. [localhost:11434](http://localhost:11434)에서 `Ollama is running`을 확인한다. 클라이언트 버전만 나오고 서버에 연결되지 않으면 앱을 시작하거나 별도 터미널에서 `ollama serve`를 실행해 둔다.
 
@@ -99,7 +99,7 @@ ollama run qwen3:4b
 
 대화가 시작되면 다른 PowerShell에서 `ollama ps`를 다시 실행한다.
 
-![왼쪽은 모델 다운로드와 실행, 오른쪽은 실행 중인 모델의 배치 상태](./images/151541.png)
+![왼쪽은 모델 다운로드와 실행, 오른쪽은 실행 중인 모델의 배치 상태](./images/03_qwen3_4b_cpu_gpu_loading.png)
 
 | 시점 | 확인한 내용 |
 |---|---|
@@ -124,7 +124,7 @@ uv run .\1.ollama_test.py
 
 > 로컬 LLM 기반 앱 개발을 배우는 이유를 3문장으로 설명해줘.
 
-![텍스트 생성 요청 코드와 터미널에 출력된 세 문장](./images/154349.png)
+![텍스트 생성 요청 코드와 터미널에 출력된 세 문장](./images/04_ollama_generate_api_response.png)
 
 영어 세 문장으로 데이터 보호, 모델 맞춤화, 외부 API 비용과 지연 감소를 설명했다. 문장 수는 지켰지만 질문과 응답 언어가 달랐다. 한국어 출력이 필요할 때는 “한국어로 정확히 세 문장으로 답해줘”처럼 조건을 구체화할 수 있다. 캡처에는 모델명을 `qwen`으로 편집하던 중간 화면이 보인다. 재실행할 때는 저장된 코드와 `ollama list`의 태그를 맞춘다.
 
@@ -132,7 +132,7 @@ uv run .\1.ollama_test.py
 
 ## 6. AI 도슨트로 이미지 설명하기
 
-[2-1.ai_docent.py](./practice/ollama_basic/2-1.ai_docent.py) · [입력 이미지](./practice/ollama_basic/imgs/img01.jpg)
+[2-1.ai_docent.py](./practice/ollama_basic/2-1.ai_docent.py) · [입력 이미지](./practice/ollama_basic/imgs/sunflower.jpg)
 
 강의 예제의 기본 모델은 `gemma4:e2b`다. 실습 저장본에서는 양자화된 Qwen3-VL 2B Instruct를 사용하도록 변경했다. 텍스트 전용 모델과 달리 이미지 입력을 처리할 수 있는 모델이 필요하다.
 
@@ -144,7 +144,7 @@ uv run .\2-1.ai_docent.py
 
 `/api/generate`에 프롬프트 하나를 보내던 방식에서 `ollama.chat()`으로 바꿨다. 사용자 메시지의 `content`에 설명 형식을 적고 `images`에 파일 경로를 넣는다. `think=False`, `stream=False`로 요청하고 `response.message.content`를 출력한다.
 
-![해바라기 이미지와 버퍼 할당 오류, 재실행 후 한국어 설명](./images/155750.png)
+![해바라기 이미지와 버퍼 할당 오류, 재실행 후 한국어 설명](./images/05_ai_docent_buffer_error_and_result.png)
 
 첫 요청은 `failed to allocate compute buffers (status code: 500)`에서 중단됐다. 추론에 쓸 연산 버퍼를 확보하지 못한 상태다. 다시 실행했을 때는 네 항목으로 된 한국어 설명이 출력됐다. 두 실행 사이에 어떤 조치가 결정적이었는지는 화면만으로 알 수 없다.
 
@@ -185,7 +185,7 @@ uv run .\2-2.ai_docent_qwen3-v1.py
 ollama run qwen3:4b --verbose
 ```
 
-![Ollama verbose 출력의 입력 처리량과 생성 처리량](./images/160825.png)
+![Ollama verbose 출력의 입력 처리량과 생성 처리량](./images/06_ollama_verbose_inference_metrics.png)
 
 | 단계 | 화면에 기록된 값 | 의미 |
 |---|---:|---|
@@ -212,7 +212,7 @@ ollama run qwen3:4b --verbose
 | `could not connect` 또는 `Connection refused` | Ollama 앱과 11434 포트 응답 확인 |
 | `model not found` | `ollama list`와 코드의 태그를 대조한 뒤 해당 태그로 `pull` |
 | `ModuleNotFoundError` | `practice`에서 `uv sync` 후 `uv run`으로 실행 |
-| `FileNotFoundError` | 현재 위치가 `practice/ollama_basic`인지, `imgs/img01.jpg`가 있는지 확인 |
+| `FileNotFoundError` | 현재 위치가 `practice/ollama_basic`인지, `imgs/sunflower.jpg`가 있는지 확인 |
 | 버퍼 할당 실패 | `ollama ps`로 다른 모델 확인 → 불필요한 모델 종료 → 컨텍스트 축소 또는 작은 모델 검토 |
 | 텍스트 요청 시간 초과 | 코드의 읽기 제한은 120초다. 비스트리밍 응답을 오래 기다리면 시간 초과가 날 수 있어 출력 상한과 제한 시간을 검토한다. |
 
