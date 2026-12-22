@@ -24,19 +24,24 @@ RNN은 앞 시점의 은닉 상태를 받아 다음 시점을 계산한다. 긴 
 
 실제로는 토큰의 입력 벡터에 학습된 서로 다른 행렬을 곱해 Q, K, V를 만든다. 어느 단어를 얼마나 참고할지는 계산 결과로 정해진다.
 
-$$
-Q=XW_Q,\quad K=XW_K,\quad V=XW_V
-$$
+```math
+Q = XW_Q, \qquad K = XW_K, \qquad V = XW_V
+```
 
-$$
-\operatorname{Attention}(Q,K,V)=
-\operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}+M\right)V
-$$
+```math
+\mathrm{Attention}(Q,K,V) = \mathrm{softmax}\left(\frac{QK^{\top}}{\sqrt{d_k}} + M\right)V
+```
 
 1. Query와 모든 Key를 내적해 위치별 관련도 점수를 계산한다.
-2. 차원이 커질 때 내적 값의 분산이 커져 softmax가 한쪽에 지나치게 집중되는 현상을 줄이기 위해 $\sqrt{d_k}$로 나눈다.
-3. 미래 위치를 가려야 할 때는 마스크 $M$의 해당 칸에 $-\infty$를 더한다. 허용된 칸에는 0을 더한다.
-4. 행별 softmax로 가중치를 구한 뒤 Value를 가중합한다. 예를 들어 한 행의 가중치가 0.2, 0.7, 0.1이라면 출력은 $0.2V_1+0.7V_2+0.1V_3$이다.
+2. 각 점수를 Key 벡터 차원의 제곱근으로 나눈다. 차원이 커질수록 내적 값의 분산이 커져 softmax가 한쪽에 지나치게 집중되는 현상을 줄이기 위해서다.
+3. 미래 토큰을 가릴 때는 마스크 M에서 미래 위치에 음의 무한대(−∞)를, 나머지 위치에 0을 넣는다. 이 마스크를 점수에 더하면 softmax를 거친 미래 위치의 가중치는 0이 된다.
+4. 각 행에 softmax를 적용해 가중치를 구하고, 이 가중치로 Value 벡터를 가중합한다.
+
+예를 들어 한 행의 가중치가 0.2, 0.7, 0.1이면 해당 위치의 출력은 다음과 같다.
+
+```math
+O_i = 0.2V_1 + 0.7V_2 + 0.1V_3
+```
 
 ### 1.2 인코더와 디코더에서 Q, K, V가 오는 곳
 
@@ -233,8 +238,3 @@ chain = prompt | llm | parser | RunnableLambda(count_words)
 | 404 응답 | 기본 주소의 `/v1`과 서버의 모델 ID 확인 |
 | 템플릿 입력 오류 | 중괄호 안의 변수명과 `invoke`에 전달한 딕셔너리 키 비교 |
 | 파싱 오류 | 모델의 원문 응답을 확인하고 필드 누락, 타입, 출력 지시문 점검 |
-
-## 참고 자료
-
-- 12월 22일 강의 녹음 및 PART02 「AI 추론의 원리와 최적화」. Transformer 구조와 논문 해석은 6~21쪽, RNGD 연결과 호출 예시는 22~32쪽을 참고했다.
-- [강사님 실습 환경 안내](https://github.com/magpia000/local_llm_rngd/blob/4ea32cbe6d167ce286357e510add9191fe5cd3a3/README.md) · [LangChain 원본 노트북](https://github.com/magpia000/local_llm_rngd/tree/4ea32cbe6d167ce286357e510add9191fe5cd3a3/1.langchain_basic)
