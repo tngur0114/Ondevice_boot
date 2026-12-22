@@ -216,6 +216,25 @@ ollama run qwen3:4b --verbose
 | 버퍼 할당 실패 | `ollama ps`로 다른 모델 확인 → 불필요한 모델 종료 → 컨텍스트 축소 또는 작은 모델 검토 |
 | 텍스트 요청 시간 초과 | 코드의 읽기 제한은 120초다. 비스트리밍 응답을 오래 기다리면 시간 초과가 날 수 있어 출력 상한과 제한 시간을 검토한다. |
 
+## 10. 강의 예제 파일 안내
+
+[local_llm_basic](./local_llm_basic/)에는 강의 예제 원본을, [practice](./practice/)에는 이날 모델 설정을 바꿔 실행한 코드를 두었다.
+
+| 파일 또는 폴더 | 용도 |
+|---|---|
+| [ollama_basic/gpu_test.ipynb](./local_llm_basic/ollama_basic/gpu_test.ipynb) | CUDA 사용 가능 여부, GPU 메모리와 Whisper 모델 로딩 확인 |
+| [2-3.image_draw.py](./local_llm_basic/ollama_basic/2-3.image_draw.py) | macOS에서 텍스트로 이미지 생성 |
+| [3-1](./local_llm_basic/ollama_basic/3-1.mp3_stt_tts_winplayer.py) · [3-2](./local_llm_basic/ollama_basic/3-2.mp3_stt_tts_linuxplayer.py) | MP3를 텍스트로 변환한 뒤 모델의 답변을 음성으로 합성하고 각각 Windows 플레이어와 pygame으로 재생 |
+| [3-3.voice_chat_stt.py](./local_llm_basic/ollama_basic/3-3.voice_chat_stt.py) | 마이크 입력과 대화 기록을 이용한 음성 채팅 |
+| [3-4.voice_chat_piper.py](./local_llm_basic/ollama_basic/3-4.voice_chat_piper.py) | Piper를 이용한 오프라인 음성 합성 |
+| [voice/](./local_llm_basic/ollama_basic/voice/) · [models/piper/](./local_llm_basic/ollama_basic/models/piper/) | 음성 인식용 MP3 두 개와 한국어·영어 음성 합성 모델 및 설정 |
+| [fastapi_basic/main.py](./local_llm_basic/fastapi_basic/main.py) | GET·POST 요청, 경로·쿼리 매개변수, Pydantic 요청·응답 모델 예제 |
+| [todos_app/](./local_llm_basic/todos_app/) | `main.py`는 할 일 조회·추가·수정·삭제, `database.py`와 `models.py`는 DB 연결과 테이블 정의 |
+| [todos.sqlite3](./local_llm_basic/todos_app/todos.sqlite3) · [templates/](./local_llm_basic/todos_app/templates/) · [static/](./local_llm_basic/todos_app/static/) | 예제 데이터, 목록·수정 화면, CSS와 이미지 |
+| [react_basic/src/](./local_llm_basic/react_basic/src/) | `main.jsx`와 `App.jsx`에서 화면을 구성하고 Header·Greeting·Counter 컴포넌트로 속성 전달과 상태 변경을 보여 주는 예제 |
+| [react_basic/](./local_llm_basic/react_basic/) | HTML 진입점, 아이콘, 이미지, npm 의존성 및 Vite·ESLint 설정 |
+| [pyproject.toml](./local_llm_basic/pyproject.toml) · [uv.lock](./local_llm_basic/uv.lock) · [.gitignore](./local_llm_basic/.gitignore) | Python 프로젝트 의존성, 설치 버전과 Git 추적 제외 규칙 |
+
 ## 참고 자료
 
 - 12월 21일 강의 「AI 추론의 원리와 최적화」 및 수업 녹음. 인프라와 측정 설계는 6~33쪽, 추론 엔진과 샘플링은 39~56쪽, 서비스 구성은 62~66쪽 참고.
