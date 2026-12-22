@@ -234,8 +234,3 @@ ollama run qwen3:4b --verbose
 | [react_basic/src/](./local_llm_basic/react_basic/src/) | `main.jsx`와 `App.jsx`에서 화면을 구성하고 Header·Greeting·Counter 컴포넌트로 속성 전달과 상태 변경을 보여 주는 예제 |
 | [react_basic/](./local_llm_basic/react_basic/) | HTML 진입점, 아이콘, 이미지, npm 의존성 및 Vite·ESLint 설정 |
 | [pyproject.toml](./local_llm_basic/pyproject.toml) · [uv.lock](./local_llm_basic/uv.lock) · [.gitignore](./local_llm_basic/.gitignore) | Python 프로젝트 의존성, 설치 버전과 Git 추적 제외 규칙 |
-
-## 참고 자료
-
-- 12월 21일 강의 「AI 추론의 원리와 최적화」 및 수업 녹음. 인프라와 측정 설계는 6에서 33쪽, 추론 엔진과 샘플링은 39에서 56쪽, 서비스 구성은 62~-에서 66쪽 참고.
-- 강의 실습 원본 [개발 환경 구성](https://github.com/magpia000/local_llm_basic/blob/c4fcba9a8145afc442c06edf50d80bf8835794d7/README.md) · [Ollama 실습 안내 및 코드](https://github.com/magpia000/local_llm_basic/tree/c4fcba9a8145afc442c06edf50d80bf8835794d7/ollama_basic)
