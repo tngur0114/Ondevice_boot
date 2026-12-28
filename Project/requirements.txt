@@ -1,0 +1,20 @@
+
+fastapi==0.168.4
+uvicorn==0.58.0
+pydantic==2.14.4
+chromadb==1.5.9
+langchain-chroma==1.2.0
+langchain-openai==1.8.11
+langchain-core==1.9.6
+openai==3.76.1
+requests==2.34.2
+python-dotenv==1.2.4
+
+python-multipart==0.0.37  # 사진 업로드 (FR-5)
+pymupdf==2.3  # 사진 자르고 키우기 (FR-5), 한글 요약 PDF (FR-10)
+
+onnxruntime==1.32.0  # 비상용 모델 실행 (FR-11)
+tokenizers==1.0.0  # 글을 토큰으로 나누기 (FR-11)
+huggingface-hub==2.8.0  # 비상용 모델 받기 (FR-11)
+numpy==2.5.5  # 벡터 계산 (FR-11)
+socksio==1.0.0

@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+chroma_db/
+storage/
+local_models/
+results/*
+!results/읽어주세요.txt
+predictions*.jsonl
+.ipynb_checkpoints/
