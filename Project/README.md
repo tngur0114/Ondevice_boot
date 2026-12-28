@@ -13,6 +13,17 @@
 
 모델 계정이 없어도 1단계의 데이터 검사와 실험 결과 열람은 가능하다.
 
+## 파일 구성
+
+|경로|용도|
+|---|---|
+|[data/](data/README.md)|원문과 추출본, 검색용 조각, 평가 문항·정답표, 채점기|
+|[build_db.py](build_db.py) · [rag.py](rag.py) · [npu.py](npu.py)|벡터 DB 구축, 근거 검색과 답변 생성, 원격 모델 연결|
+|[main.py](main.py) · [docs/API.md](docs/API.md)|FastAPI 서버와 요청·응답 예시|
+|[test_images/](test_images/)|사진 판독 테스트용 가상 서류와 정답|
+|[evaluate.py](evaluate.py) · [results/](results/)|평가 실행과 로컬 결과 저장|
+|[presentation/](presentation/발표용_요약.md) · [개발 과정](docs/과정기록.md)|발표 당시 측정표, 노트북, 시행착오와 수정 이력|
+
 ## 1. 저장소 받기와 데이터 검사
 
 Python 3.12와 Git이 필요하다. 아래 명령은 저장소를 처음 받는 경우다. 이미 받았다면 Project 폴더로 이동한다.
@@ -38,7 +49,7 @@ source .venv/bin/activate
 python data/verify.py
 ~~~
 
-정상이라면 `PASS 25 questions 16 multi`와 `PASS 30 questions 17 multi`가 출력된다. 이 검사는 조각 ID와 채점 규칙을 확인한다. 모델 추론 성적은 5절에서 다룬다. Windows에서 가상환경 활성화가 막히면 이후 명령의 `python`을 `.\.venv\Scripts\python.exe`로 바꿔 실행한다.
+정상이라면 `PASS 25 questions 16 multi`와 `PASS 30 questions 17 multi`가 출력된다. `multi`는 인정되는 근거 조합이 두 가지 이상인 문항 수다. 이 검사는 조각 ID와 채점 규칙을 확인한다. 모델 추론 성적은 5절에서 다룬다. Windows에서 가상환경 활성화가 막히면 이후 명령의 `python`을 `.\.venv\Scripts\python.exe`로 바꿔 실행한다.
 
 ## 2. 서버 설치와 원격 모델 연결
 
@@ -118,7 +129,7 @@ python -m uvicorn main:app --host 127.0.0.1 --port 8000
 - **처음 구축할 때**는 [chunks.jsonl](data/chunks.jsonl) 74건만 색인한다. 같은 임베딩 설정으로 v2를 유지 중인 경우에만 추가분 8건을 별도로 반영한다.
 - **평가할 때**는 보관본과 정답표를 검색 대상에서 제외한다. 같은 내용이 중복 검색되거나 모범 답안이 검색 결과에 섞이는 일을 막기 위해서다.
 
-- [데이터 인계서](data/README.md)에 수집 기준과 이용 조건을 정리했다. 새 DB에는 74개만 넣는다. 보관본, 추가분, 정답표를 함께 색인하면 중복이나 평가 데이터 유출이 발생한다.
+- [데이터 인계서](data/README.md)에서 자료별 수집 기준과 이용 조건을 확인할 수 있다.
 - 원문에서 다시 분할할 때만 `python -m pip install lxml`과 Poppler의 `pdftotext`가 필요하다. Ubuntu에서는 `sudo apt install poppler-utils`로 설치한다. `python data/build.py` 실행 시 생성 파일을 덮어쓴다. 변경한 뒤에는 1단계 검사와 DB 재구축을 진행한다.
 
 ## 5. 평가 재현과 기록
@@ -135,15 +146,17 @@ python -m uvicorn main:app --host 127.0.0.1 --port 8000
 |Q06 · 주택 일부를 빌린 경우 신청서 표시|신청 절차를 설명하는 `EASY13`이나 규칙 `R2`도 각각 독립된 근거로 인정한다.|
 |Q21 · 내년 동네 전세 시세 예측|인용 목록이 비어 있고 `abstain=true`인 경우에만 통과한다.|
 
-근거가 필요한 문항은 답변을 유보하지 않고, 인정 조합 중 하나의 ID를 **모두** 포함해야 한다. 예를 들어 `[["A", "B"], ["C"]]`라면 A와 B를 함께 인용하거나 C를 단독으로 인용하면 된다. 이 검사는 불필요한 인용이 추가되거나 답변이 근거와 다르게 서술된 경우까지 가려내지는 못한다.
+근거가 필요한 문항은 답변을 유보하지 않고, 인정 조합 중 하나의 ID를 **모두** 포함해야 한다. 예를 들어 [확장 정답표](data/answers.csv)의 Q26은 `R5`와 `R4`를 함께 인용하거나 `EASY15` 하나를 인용하면 통과한다. `R5`만으로는 부족하다. 이 검사는 불필요한 인용이 추가되거나 답변이 근거와 다르게 서술된 경우까지 가려내지는 못한다.
 
 ### 실행 방법
+
+모델 호출 없이 발표 수치를 확인하려면 [최종 점수표](presentation/1_점수표/비교_최종.csv), [RAG 비교표](presentation/2_RAG있음없음_비교/비교_RAG.csv), [속도표](presentation/3_속도/속도.csv)를 연다. 아래 명령은 현재 코드로 기본 문항을 평가한다.
 
 ~~~bash
 python evaluate.py score
 ~~~
 
-원격 모델 사용 권한과 구축된 DB가 필요하다. [기본 질문](data/test_core.csv) 25건과 [근거 정답표](data/answers_core.csv)를 사용한다. 모델 호출에 시간이 걸릴 수 있다. `python evaluate.py rag`로 검색 사용 여부에 따른 비교 자료를 만든다. 실행 결과는 results/에서 확인한다. 동일 조건의 답변 JSONL이 있으면 기존 파일을 다시 읽으므로 새로 측정할 때는 해당 파일을 다른 폴더로 먼저 옮긴다.
+원격 모델 사용 권한과 구축된 DB가 필요하다. [기본 질문](data/test_core.csv) 25건과 [근거 정답표](data/answers_core.csv)를 사용한다. 모델 호출에 시간이 걸릴 수 있다. `python evaluate.py rag`는 검색 적용 여부를 비교한 뒤 전체 실험 방식의 속도표까지 만든다. 저장된 결과가 없으면 다른 모델과 비상용 검색까지 실행할 수 있으므로 기본 채점만 필요할 때는 `score`만 실행한다. 실행 결과는 results/에서 확인한다. 동일 조건의 답변 JSONL이 있으면 기존 파일을 다시 읽으므로 새로 측정할 때는 해당 파일을 다른 폴더로 먼저 옮긴다.
 
 별도 예측 파일을 채점할 때는 [채점기](data/score.py)를 사용한다. 한 줄에 한 문항씩 `{"id":"Q04","citations":["EASY12"],"abstain":false}` 형식으로 기록한다. 25행은 `python data/score.py predictions.jsonl --core`, 30행은 `python data/score.py predictions.jsonl`로 채점한다. 복수 정답은 accepted_sets의 묶음 하나를 충족하면 된다. Q21~25는 빈 인용과 답변 유보가 모두 필요하다.
 
@@ -163,7 +176,7 @@ python evaluate.py score
 
 |증상|확인할 내용|
 |---|---|
-|첫 화면에 준비 중 표시|첨부본의 static/에는 화면 파일이 없다. /docs를 연다.|
+|첫 화면에 준비 중 표시|이 폴더의 `static/`에는 안내문만 있다. API는 `/docs`에서 확인하고, 채팅 화면은 상단의 팀 최종본을 사용한다.|
 |환경 변수 오류 또는 401|Project/.env와 서버 접근 권한을 확인하고 재시작한다.|
 |검색 결과 없음|build_db.py의 저장 수가 74인지, 임베딩 모델이 구축 시점과 같은지 확인한다.|
 |422|요청 필드와 confirmed 값을 [API 명세](docs/API.md)와 비교한다.|
