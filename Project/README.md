@@ -117,7 +117,7 @@ python -m uvicorn main:app --host 127.0.0.1 --port 8000
 |주택임대차보호법|본칙 조문을 기준으로 분할한 뒤 반환 절차 관련 조문 선별|42|7|
 |민사소송법|전체 523개 조각 중 관련 절차를 다룬 조문 선별|523|13|
 |임차권등기명령 절차에 관한 규칙|조문 단위 유지|9|9|
-|대법원 2024다326398 판결|실명을 가리고 4~5쪽의 법리와 사건 적용 부분을 분리|3|3|
+|대법원 2024다326398 판결|실명을 가리고 4\~5쪽의 법리와 사건 적용 부분을 분리|3|3|
 |**합계**|**보관본과 검색본은 용도별로 따로 관리**|**776**|**74**|
 
 각 조각에 고유 ID를 부여하고 [출처표](data/sources.csv)에 원문 URL과 조문·쪽수, 시행일·선고일·작성 기준일을 연결했다. 검색 결과와 정답표가 같은 ID를 사용하므로 오답이 나오면 어떤 원문을 인용했는지 추적할 수 있다.
@@ -158,7 +158,7 @@ python evaluate.py score
 
 원격 모델 사용 권한과 구축된 DB가 필요하다. [기본 질문](data/test_core.csv) 25건과 [근거 정답표](data/answers_core.csv)를 사용한다. 모델 호출에 시간이 걸릴 수 있다. `python evaluate.py rag`는 검색 적용 여부를 비교한 뒤 전체 실험 방식의 속도표까지 만든다. 저장된 결과가 없으면 다른 모델과 비상용 검색까지 실행할 수 있으므로 기본 채점만 필요할 때는 `score`만 실행한다. 실행 결과는 results/에서 확인한다. 동일 조건의 답변 JSONL이 있으면 기존 파일을 다시 읽으므로 새로 측정할 때는 해당 파일을 다른 폴더로 먼저 옮긴다.
 
-별도 예측 파일을 채점할 때는 [채점기](data/score.py)를 사용한다. 한 줄에 한 문항씩 `{"id":"Q04","citations":["EASY12"],"abstain":false}` 형식으로 기록한다. 25행은 `python data/score.py predictions.jsonl --core`, 30행은 `python data/score.py predictions.jsonl`로 채점한다. 복수 정답은 accepted_sets의 묶음 하나를 충족하면 된다. Q21~25는 빈 인용과 답변 유보가 모두 필요하다.
+별도 예측 파일을 채점할 때는 [채점기](data/score.py)를 사용한다. 한 줄에 한 문항씩 `{"id":"Q04","citations":["EASY12"],"abstain":false}` 형식으로 기록한다. 25행은 `python data/score.py predictions.jsonl --core`, 30행은 `python data/score.py predictions.jsonl`로 채점한다. 복수 정답은 accepted_sets의 묶음 하나를 충족하면 된다. Q21\~25는 빈 인용과 답변 유보가 모두 필요하다.
 
 ### 팀 실험 결과와 해석
 

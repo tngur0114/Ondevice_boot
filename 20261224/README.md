@@ -129,7 +129,7 @@ flowchart TD
 | `POST /ask/stream` | 줄마다 JSON 한 개를 보내는 NDJSON 형식의 토큰 이벤트와 완료 이벤트 |
 | `POST /ask/no-rag` | `question`만 보내 검색을 생략한 결과와 비교 |
 
-기본 검색 개수는 4개이며 1~20개를 허용한다. 재정렬이 꺼져 있으면 코사인 거리가 **작을수록** 가깝다. 재정렬을 켜면 후보 20개를 가져와 관련도 점수가 **높은** 순으로 k개를 선택한다. 두 점수는 척도와 방향이 달라 수치 자체를 비교할 수 없다.
+기본 검색 개수는 4개이며 1\~20개를 허용한다. 재정렬이 꺼져 있으면 코사인 거리가 **작을수록** 가깝다. 재정렬을 켜면 후보 20개를 가져와 관련도 점수가 **높은** 순으로 k개를 선택한다. 두 점수는 척도와 방향이 달라 수치 자체를 비교할 수 없다.
 
 먼저 `/search`에서 7쪽의 ‘3일’이라는 문구가 포함되는지 확인하고, 같은 요청을 `/ask`에 보내 답변과 인용 쪽수를 대조한다. 생성 모듈은 모델이 표시한 청크 번호를 실제 문서명과 쪽수로 치환한다. 출처가 맞더라도 해당 문장에 답을 뒷받침하는 근거가 있는지 별도로 확인한다.
 
@@ -192,7 +192,7 @@ uv run python -m rag_app.evaluate --k 4 --rerank
 
 | 폴더 | 파일별 내용 |
 |---|---|
-| [1.langchain_basic](./practice/1.langchain_basic/) | 01~05는 모델 호출, 메시지, 파서와 Runnable 복습. 06은 Tool, 07은 Agent, 08은 프롬프트 구성, 09는 종합 문제와 예시 풀이 |
+| [1.langchain_basic](./practice/1.langchain_basic/) | 01\~05는 모델 호출, 메시지, 파서와 Runnable 복습. 06은 Tool, 07은 Agent, 08은 프롬프트 구성, 09는 종합 문제와 예시 풀이 |
 | [2.rag_basic](./practice/2.rag_basic/) | [data](./practice/2.rag_basic/data/)의 PDF 두 개로 인덱스를 만드는 01번과 검색·생성·평가를 수행하는 02번 |
 | [3.langgraph_basic](./practice/3.langgraph_basic/) | 01은 그래프의 기본 실행, 02는 상태 덮어쓰기와 누적, 03은 순차·병렬 연결, 04는 조건부 분기와 반복 |
 | [05 챗봇](./practice/3.langgraph_basic/05_langgraph_llm_chatbot.ipynb) · [06 도구 에이전트](./practice/3.langgraph_basic/06_langgraph_tool_agent.ipynb) | 대화 상태를 기억하는 챗봇과 모델이 도구를 선택하는 ReAct 예제 |

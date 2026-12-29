@@ -1,4 +1,4 @@
-# 파트5 · LangGraph 기반 Modular RAG 법령 PBL (5-1~5-8차시)
+# 파트5 · LangGraph 기반 Modular RAG 법령 PBL (5-1\~5-8차시)
 
 **인공지능 기본법과 시행령**에 답하는 질의응답 API를 만든다. 문제를 정의하고, 노트북에서 노드를 하나씩 만들어 단위 테스트하고, py 모듈로 옮겨 회귀 테스트를 통과시킨 뒤, FastAPI 서버로 연다.
 
@@ -94,17 +94,17 @@ uv run python 5.modular_rag_law_pbl/tests/test_law_modules.py --rerun   # 평가
 |---|---|---|
 | `common/config.py` | 법령 XML 경로(`LAW_ACT_XML` 등), `LAW_EVAL_SET_PATH` | 5-1, 5-2, 5-7 |
 | `common/config.py` | 컬렉션 이름(`COLLECTION_LAW5`), 도메인 설명(`LAW_DOMAIN_NAME` 등) | 5-3 |
-| `common/tools.py` | `enable_llm_cache`, `short_text`, `show_graph`, `print_updates` | 5-1~5-8 |
+| `common/tools.py` | `enable_llm_cache`, `short_text`, `show_graph`, `print_updates` | 5-1\~5-8 |
 | `common/tools.py` | `ensure_collection`, `create_snapshot`, `save_documents_jsonl` | 5-2, 5-3 |
-| `common/tools.py` | `get_llm`, `format_docs`, `get_chunk_ids` | 5-3~5-6 |
+| `common/tools.py` | `get_llm`, `format_docs`, `get_chunk_ids` | 5-3\~5-6 |
 | `rag_modules/evaluation.py` | 평가셋 읽기, 검색 적중, 거부 판정, 사례 분류 | 5-1, 5-3, 5-6, 5-7 |
 | `rag_modules/indexing.py` | `build_dense_collection` | 5-2 |
 | `rag_modules/sparse.py` | `kiwi` 형태소 분석기 | 5-2 |
-| `rag_modules/pipeline.py` | `RAGConfig`, `build_retriever`, `get_resources`, `set_domain`, `NO_ANSWER` | 5-3~5-6 |
+| `rag_modules/pipeline.py` | `RAGConfig`, `build_retriever`, `get_resources`, `set_domain`, `NO_ANSWER` | 5-3\~5-6 |
 | `rag_modules/retrievers.py` | `make_bm25_retriever`, `make_reranker`, `rerank_device` | 5-3, 5-4 |
 | `rag_modules/law_parsing.py` | 5-2차시에서 만든 파싱·청킹 함수 | 5-3, 5-7 |
-| `rag_modules/law_retrievers.py` | 5-3차시에서 만든 검색 함수 | 5-4~5-7 |
-| `rag_modules/law_modular.py` | 5-4~5-6차시에서 만든 설정·노드·빌더 | 5-5~5-8, API |
+| `rag_modules/law_retrievers.py` | 5-3차시에서 만든 검색 함수 | 5-4\~5-7 |
+| `rag_modules/law_modular.py` | 5-4\~5-6차시에서 만든 설정·노드·빌더 | 5-5\~5-8, API |
 
 ## 차시 간 연결
 

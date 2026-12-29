@@ -69,7 +69,7 @@ O_i = 0.2V_1 + 0.7V_2 + 0.1V_3
 
 ## 2. 논문의 성능 수치 읽기
 
-강의자료 17~21쪽에서 다룬 Vaswani 외, *Attention Is All You Need* (2017)의 결과를 네 가지 질문으로 정리했다.
+강의자료 17\~21쪽에서 다룬 Vaswani 외, *Attention Is All You Need* (2017)의 결과를 네 가지 질문으로 정리했다.
 
 | 질문 | 정리 |
 |---|---|
@@ -189,7 +189,7 @@ response = llm.invoke(messages)
 
 JSON은 데이터를 표현하는 텍스트 형식이다. 파싱을 거쳐 Python 딕셔너리가 되면 `result["creator"]`처럼 키로 접근할 수 있다.
 
-Pydantic 실습에서는 `deployment`, `score`, `reason`의 타입을 선언하고 `parser.get_format_instructions()`로 만든 출력 지시문을 `.partial()`로 미리 채웠다. 고객 개인정보를 다루는 상황에 대해 **하이브리드, 9점**이 반환됐다. 이 점수는 모델의 추천 결과다. 코드에서 `score: int`는 정수 타입을 확인하며, 1~10 범위까지 강제하려면 별도의 범위 조건이 필요하다.
+Pydantic 실습에서는 `deployment`, `score`, `reason`의 타입을 선언하고 `parser.get_format_instructions()`로 만든 출력 지시문을 `.partial()`로 미리 채웠다. 고객 개인정보를 다루는 상황에 대해 **하이브리드, 9점**이 반환됐다. 이 점수는 모델의 추천 결과다. 코드에서 `score: int`는 정수 타입을 확인하며, 1\~10 범위까지 강제하려면 별도의 범위 조건이 필요하다.
 
 ### 4.5 [05 · Runnable과 LCEL](./practice/1.langchain_basic/05_runnable.ipynb)
 
@@ -241,4 +241,4 @@ chain = prompt | llm | parser | RunnableLambda(count_words)
 
 ## 6. 같은 호출을 도구와 에이전트로 확장하기
 
-당일 실습은 01~05에 해당한다. [통합 실습 폴더](../20261224/practice/1.langchain_basic/)에는 06~09와 해설도 있다. 06에서는 함수를 도구로 등록하고 07에서는 질문에 따라 모델이 선택한 도구와 인자를 확인한다. 08에서 출력 지시를 바꿔 본 뒤 09의 테스트 셀로 결과를 검증한다. 이어서 실행할 때는 [통합본의 환경 설정](../20261224/practice/README.md)을 사용한다.
+당일 실습은 01\~05에 해당한다. [통합 실습 폴더](../20261224/practice/1.langchain_basic/)에는 06\~09와 해설도 있다. 06에서는 함수를 도구로 등록하고 07에서는 질문에 따라 모델이 선택한 도구와 인자를 확인한다. 08에서 출력 지시를 바꿔 본 뒤 09의 테스트 셀로 결과를 검증한다. 이어서 실행할 때는 [통합본의 환경 설정](../20261224/practice/README.md)을 사용한다.

@@ -1,14 +1,14 @@
-# 파트4 · LangGraph 워크플로와 웹 검색 도구 (4-1~4-8차시)
+# 파트4 · LangGraph 워크플로와 웹 검색 도구 (4-1\~4-8차시)
 
 LCEL 체인 같은 한 줄 파이프라인은 단계가 고정되어 있다. 파트4에서는 LangGraph(v1.x)가 **왜** 필요하고 **어떻게** 쓰는지를 개념부터 다진다.
-State·Node·Edge를 익히고(4-1~4-3), 웹 검색 도구로 병렬·순차·분기·반복 워크플로를 만든 뒤(4-4~4-7), LLM이 도구를 고르는 웹 검색 에이전트로 마무리한다(4-8).
+State·Node·Edge를 익히고(4-1\~4-3), 웹 검색 도구로 병렬·순차·분기·반복 워크플로를 만든 뒤(4-4\~4-7), LLM이 도구를 고르는 웹 검색 에이전트로 마무리한다(4-8).
 
 > 현재 정답(solution) 노트북만 있다. 수강생(student) 노트북은 코드가 확정된 뒤 만든다.
 
 ## 구성 원칙
 
 - 파트4는 LangGraph 개념에 집중한다. RAG는 다루지 않고, 실습 소재는 웹 검색 도구(Tavily, 키가 없으면 DuckDuckGo)다.
-- 4-1~4-3차시는 API 없이 실행한다. 4-4차시부터 LLM과 웹 검색을 쓴다. **Qdrant는 쓰지 않는다.**
+- 4-1\~4-3차시는 API 없이 실행한다. 4-4차시부터 LLM과 웹 검색을 쓴다. **Qdrant는 쓰지 않는다.**
 - 설정은 `common/config.py`, 그래프 출력·웹 검색 도구는 `common/tools.py`에서 불러온다. 웹 검색 함수는 4-4차시 노트북에서 처음 만들고 4-5차시부터 불러온다.
 
 ## 폴더
@@ -56,16 +56,16 @@ State·Node·Edge를 익히고(4-1~4-3), 웹 검색 도구로 병렬·순차·�
 
 | 위치 | 이름 | 쓰는 차시 |
 |---|---|---|
-| `common/config.py` | `WEB_QUESTIONS_PATH`, `WEB_SEARCH_PROVIDER` | 4-4~4-8 |
-| `common/tools.py` | `show_graph(app)`: Mermaid PNG → ASCII → Mermaid 문법 순서로 시도 | 4-1~4-8 |
+| `common/config.py` | `WEB_QUESTIONS_PATH`, `WEB_SEARCH_PROVIDER` | 4-4\~4-8 |
+| `common/tools.py` | `show_graph(app)`: Mermaid PNG → ASCII → Mermaid 문법 순서로 시도 | 4-1\~4-8 |
 | | `print_updates(app, inputs)`: 노드별 바뀐 값과 시간 출력, 최종 State 반환 | 4-5, 4-7 |
-| | `make_search_tool`, `search_web`, `format_web_results` (**4-4차시에서 처음 만든다**) | 4-5~4-8 |
-| | `get_llm`, `enable_llm_cache` | 4-1~4-8 |
+| | `make_search_tool`, `search_web`, `format_web_results` (**4-4차시에서 처음 만든다**) | 4-5\~4-8 |
+| | `get_llm`, `enable_llm_cache` | 4-1\~4-8 |
 
 ## 이 파트의 독립성
 
 - 파트4는 다른 파트의 코드·데이터·벡터DB 컬렉션 없이 실행된다. 함께 쓰는 것은 공통 설정·연결·출력 도구(`common/`)뿐이다.
-- 4-1~4-3은 API 없이, 4-4~4-8은 LLM API와 웹 검색(Tavily 또는 DuckDuckGo)만 있으면 된다.
+- 4-1\~4-3은 API 없이, 4-4\~4-8은 LLM API와 웹 검색(Tavily 또는 DuckDuckGo)만 있으면 된다.
 
 ## 차시 간 연결
 

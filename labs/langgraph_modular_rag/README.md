@@ -15,7 +15,7 @@ LangChain 기초와 Naive RAG에서 시작해 Advanced RAG, RAG 평가, 복합 �
 | 5 | [5.modular_rag_law_pbl](5.modular_rag_law_pbl/README.md) | PBL: 인공지능 기본법 Modular RAG, FastAPI | 8개 |
 | 6 | [6.agentic_rag_law_pbl](6.agentic_rag_law_pbl/README.md) | PBL: 법령 Agentic RAG (에이전트, CRAG, Self-RAG, 사람 확인) | 8개 |
 
-처음이라면 아래 1~8절 순서로 환경을 준비한 뒤 노트북을 번호 순서대로 실행합니다.
+처음이라면 아래 1\~8절 순서로 환경을 준비한 뒤 노트북을 번호 순서대로 실행합니다.
 
 ---
 
@@ -127,17 +127,17 @@ uv run python -c "import torch; print(torch.__version__, torch.cuda.is_available
 | langchain-openai | 1.2.2 | OpenAI 채팅·임베딩 연동 | 전체 |
 | langchain-text-splitters | 1.1.2 | 텍스트 분할 | 1-1, 1-3 |
 | langchain-qdrant, qdrant-client | 1.1.0, 1.18.0 | Qdrant 벡터 스토어 | 전체 |
-| faiss-cpu | 1.16.1 | FAISS 벡터 스토어 | 0-2 (05~07) |
+| faiss-cpu | 1.16.1 | FAISS 벡터 스토어 | 0-2 (05\~07) |
 | langchain-pymupdf4llm, pypdf | 0.5.0, 6.13.1 | PDF → Markdown, PDF 텍스트 추출 | 1-1, 1-2 |
-| kiwipiepy | 0.25.1 | 한국어 형태소 분석(BM25 토크나이저) | 1-6~ |
-| rank-bm25 | 0.2.2 | BM25 점수 계산 | 1-6~ |
-| sentence-transformers | 5.5.1 | BGE 재순위화 모델 `BAAI/bge-reranker-v2-m3` | 1-8~ |
-| torch, torchvision | 2.15.0, 0.29.2 (Windows·Linux는 `+cu132`) | 재순위화·Docling 모델 실행 (GPU 자동 사용) | 1-8~ |
+| kiwipiepy | 0.25.1 | 한국어 형태소 분석(BM25 토크나이저) | 1-6\~ |
+| rank-bm25 | 0.2.2 | BM25 점수 계산 | 1-6\~ |
+| sentence-transformers | 5.5.1 | BGE 재순위화 모델 `BAAI/bge-reranker-v2-m3` | 1-8\~ |
+| torch, torchvision | 2.15.0, 0.29.2 (Windows·Linux는 `+cu132`) | 재순위화·Docling 모델 실행 (GPU 자동 사용) | 1-8\~ |
 | ragas | 0.4.4 (고정) | 답변 품질 평가 | 2-5 |
 | ranx | 0.3.21 | 검색 지표, 전략 비교 유의성 검정 | 2-3 |
-| pandas, matplotlib | 3.1.2, 3.11.2 | 결과 표·그래프 | 파트2~ |
+| pandas, matplotlib | 3.1.2, 3.11.2 | 결과 표·그래프 | 파트2\~ |
 | docling (easyocr 포함) | 2.158.0 | 복합 PDF 파싱, OCR, 그림 설명 | 파트3 |
-| langgraph, grandalf | 1.2.4, 0.8 | LangGraph 워크플로, ASCII 그래프 그림 | 파트4~ |
+| langgraph, grandalf | 1.2.4, 0.8 | LangGraph 워크플로, ASCII 그래프 그림 | 파트4\~ |
 | langchain-tavily | 0.2.18 | 웹 검색 도구 Tavily (`.env`의 `TAVILY_API_KEY`) | 파트4 |
 | ddgs | 9.16.1 | 웹 검색 도구 DuckDuckGo (Tavily 키가 없을 때, 키 불필요) | 파트4 |
 | fastapi, uvicorn | 0.136.3, 0.49.0 | 파트5 API (`/docs`에서 테스트) | 5-8 |
@@ -193,7 +193,7 @@ EMBEDDING_MODEL=text-embedding-3-small
 EMBEDDING_DIM=1536
 ```
 
-- 파트1~6은 `.env`의 `LLM_MODEL`, `EMBEDDING_MODEL`만 바꾸면 모든 차시에 반영됩니다. 파트0은 노트북 코드에 모델 이름(`gpt-4o-mini`)이 직접 적혀 있으므로 셀에서 바꿉니다.
+- 파트1\~6은 `.env`의 `LLM_MODEL`, `EMBEDDING_MODEL`만 바꾸면 모든 차시에 반영됩니다. 파트0은 노트북 코드에 모델 이름(`gpt-4o-mini`)이 직접 적혀 있으므로 셀에서 바꿉니다.
 - `gpt-6-luna`는 추론 모델이라 실습에서는 `LLM_REASONING_EFFORT=none`으로 추론을 끄고 씁니다.
 - OpenAI 모델은 주기적으로 지원이 종료됩니다(예: gpt-4o-mini는 2027-01-14 종료). 강의 전 OpenAI Deprecations 페이지를 확인합니다.
 - 무료·저가 대체 서비스(OpenRouter, Gemini 무료 등급, Ollama)는 `teaching_kit/대체모델_가이드.md`에서 따로 안내합니다.
@@ -202,7 +202,7 @@ EMBEDDING_DIM=1536
 
 > `.env` 파일은 절대 GitHub 등 외부에 공유하지 마세요.
 
-파트1~6은 `common/config.py`가 `.env`를 읽으므로 노트북에서 따로 불러올 필요가 없습니다. 파트0은 노트북에서 `load_dotenv()`로 직접 읽습니다.
+파트1\~6은 `common/config.py`가 `.env`를 읽으므로 노트북에서 따로 불러올 필요가 없습니다. 파트0은 노트북에서 `load_dotenv()`로 직접 읽습니다.
 
 ---
 
@@ -215,7 +215,7 @@ uv run jupyter notebook
 브라우저에서 자동으로 열리며, 커널은 5단계에서 등록한 `langgraph-modular-rag (3.12)`를 선택합니다.
 노트북은 각 파트 폴더(예: `1.advanced_rag`) 안에서 엽니다. 0절이 상위 폴더의 `common/`, `rag_modules/`를 찾기 때문입니다.
 
-파트1~6 노트북은 공통 설정 셀 바로 다음에 **LLM 캐시**(`enable_llm_cache()`)를 켭니다. 같은 모델에 같은 프롬프트를 다시 보내면 저장해 둔 답을 바로 돌려주므로, 셀을 다시 실행할 때 시간과 비용이 줄어듭니다. 캐시는 메모리에만 있어 커널을 다시 시작하면 비워집니다. 새 답을 받아 보려면 `disable_llm_cache()`로 끕니다.
+파트1\~6 노트북은 공통 설정 셀 바로 다음에 **LLM 캐시**(`enable_llm_cache()`)를 켭니다. 같은 모델에 같은 프롬프트를 다시 보내면 저장해 둔 답을 바로 돌려주므로, 셀을 다시 실행할 때 시간과 비용이 줄어듭니다. 캐시는 메모리에만 있어 커널을 다시 시작하면 비워집니다. 새 답을 받아 보려면 `disable_llm_cache()`로 끕니다.
 
 ---
 

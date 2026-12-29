@@ -50,10 +50,10 @@ uv run python -c "import langchain, langgraph, langchain_chroma, fastapi"
 ```
 
 1. `.env_example`을 `.env`로 복사해 `RNGD_BASE_URL`을 `/v1`까지 입력하고 `RNGD_API_KEY`, `RNGD_MODEL`을 설정한다. 07번 Tavily 검색 실습에는 `TAVILY_API_KEY`도 필요하다.
-2. [LangChain](../20261224/practice/1.langchain_basic/) 01~05에서 호출과 출력 파싱을 확인하고 06~09에서 도구, 에이전트, 프롬프트를 연습한다. 09번 문제를 푼 뒤 같은 폴더의 해설과 비교한다.
+2. [LangChain](../20261224/practice/1.langchain_basic/) 01\~05에서 호출과 출력 파싱을 확인하고 06\~09에서 도구, 에이전트, 프롬프트를 연습한다. 09번 문제를 푼 뒤 같은 폴더의 해설과 비교한다.
 3. [RAG](../20261224/practice/2.rag_basic/)에서 01번으로 PDF를 분할하고 Chroma 인덱스를 만든 뒤 02번으로 검색한다. 포함된 DB를 보존하려면 복사본에서 재색인한다.
 4. 위 터미널에서 `cd 2.rag_basic` 후 `uv run uvicorn rag_app.main:app --reload --port 8001`을 실행한다. [API 문서](http://127.0.0.1:8001/docs)에서 `GET /sources`의 문서명을 확인한다. 같은 질문에 `use_rerank`만 바꿔 결과 순위를 비교한다.
-5. [LangGraph](../20261224/practice/3.langgraph_basic/) 01~04에서 상태와 조건부 분기를 확인하고 05~07에서 대화, 도구 호출, 웹 검색, 보고서 작성 및 재검색 흐름을 연결한다.
+5. [LangGraph](../20261224/practice/3.langgraph_basic/) 01\~04에서 상태와 조건부 분기를 확인하고 05\~07에서 대화, 도구 호출, 웹 검색, 보고서 작성 및 재검색 흐름을 연결한다.
 
 검색 결과에 정답 근거가 없다면 문서 분할·임베딩·순위 문제부터 살펴본다. 근거가 검색됐는데도 답변이 틀리면 실제로 프롬프트에 들어간 문서와 답변의 출처를 대조한다.
 

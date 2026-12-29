@@ -208,7 +208,7 @@ uv run uvicorn rag_app.main:app --reload
 | 항목 | 기본값 | 설명 |
 |---|---|---|
 | `question` | (필수) | 질문 |
-| `k` | `4` | 가져올 청크 수 (1~20) |
+| `k` | `4` | 가져올 청크 수 (1\~20) |
 | `use_rerank` | `false` | `true`면 벡터 검색으로 후보 20개를 가져온 뒤 Reranker로 재정렬해 상위 `k`개 사용 |
 | `source` | `null` | 이 문서 안에서만 검색. `GET /sources`에 나오는 이름을 사용 |
 
