@@ -54,12 +54,36 @@ watch -n 1 furiosa-smi status
 ```bash
 pip list | grep furiosa
 furiosa-llm version
-uv run hf cache ls --no-truncate | grep furiosa-ai
 ```
 
 ![Furiosa 패키지 버전](./images/06_furiosa_packages.png)
 
-`pip list`에서 커널, LLM 런타임, SMI 등 7개 패키지가 모두 2026.4.0으로 표시됐다. 서버에서 CLI가 실행되더라도 가상환경에서 모니터링 모듈을 가져올 수 있는지 별도로 확인한다. 모델 캐시 목록에 표시되는 `model/`은 모델 ID를 지정할 때 제외한다.
+`pip list`에서 커널, LLM 런타임, SMI 등 7개 패키지가 모두 2026.4.0으로 표시됐다. 서버에서 CLI가 실행되더라도 가상환경에서 모니터링 모듈을 가져올 수 있는지 별도로 확인한다.
+
+### Hugging Face 캐시에서 실험 모델 확인
+
+```bash
+uv run hf cache ls --no-truncate | grep furiosa-ai
+```
+
+서버에 저장된 모델 중 `furiosa-ai`에 해당하는 항목 37개를 확인했다. `--no-truncate`로 긴 이름까지 표시해 같은 Qwen3 계열에서도 모델 크기와 Instruct·Thinking 구분을 확인했다.
+
+| 캐시의 모델 ID | 표시 용량 | 참조 이름 |
+|---|---:|---|
+| **`furiosa-ai/Qwen3-VL-4B-Instruct`** | **10.1G** | `main`, `v2026.4` |
+| `furiosa-ai/Qwen3-VL-4B-Thinking` | 10.1G | `main`, `v2026.4` |
+| `furiosa-ai/Qwen3-VL-2B-Instruct` | 4.9G | `main` |
+| `furiosa-ai/Qwen3-VL-32B-Instruct` | 70.8G | `main` |
+
+4B Instruct와 4B Thinking은 표시 용량이 같다. 두 모델을 구분하기 위해 캐시 목록의 맨 앞에 붙은 `model/`을 제외하고 [벤치마크 CSV](./results/rngd_results.csv)의 `run` 열과 대조했다. 실험에 기록된 모델은 **Qwen3-VL-4B-Instruct**였다.
+
+여기서 10.1G는 디스크 캐시 용량이다. NPU 메모리 사용량은 장치 상태에서, 현재 서버가 제공하는 모델 ID는 `/v1/models`에서 확인한다. 캐시에 두 참조 이름이 표시돼도 이번 실행에서 선택한 정확한 리비전까지는 알 수 없다.
+
+조회 중 캐시 불일치 2건, 미완료 다운로드 8건(19.9G), 참조되지 않는 공유 데이터 파일 3건(7.6G)이 표시됐다. 출력만으로는 어느 모델과 관련된 경고인지 알 수 없다. 공용 서버에서 경고를 더 살펴볼 때는 아래 명령으로 상세 내용을 먼저 확인한다.
+
+```bash
+uv run hf cache ls --show-warnings
+```
 
 ## 3. 팀 공용 모델 서버와 개인 벤치마크
 
