@@ -158,3 +158,6 @@ furiosa-llm version
 ## 8. 원격 접속 후 이어서 할 실습
 
 [기존 환경 안내](./practice/README.md)와 [현재 실습본](../labs/gcu_rngd_ex/)의 폴더 번호가 다르다. 현재 실습본의 SDK 코드는 `1_furiosa_sdk/.env`를 읽는다. [장치 설정 예시](../labs/gcu_rngd_ex/1_furiosa_sdk/.env.sample)를 복사한 뒤 배정받은 NPU 번호를 설정한다. [직접 추론과 API 실행 순서](../labs/README.md#5-rngd-실습-순서)에 따라 단일 요청을 먼저 확인한 뒤 배치 크기와 샘플링 설정을 바꿔 본다.
+
+
+원격 접속을 확인할 때 사용한 [test.py](./test.py)는 `python3 test.py`로 실행하면 `Hello, 퓨리오사`를 출력한다.

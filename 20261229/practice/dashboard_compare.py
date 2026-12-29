@@ -71,8 +71,8 @@ st.title("vLLM 벤치마크 대시보드")
 st.button("결과 다시 읽기")
 df,errors=read()
 saved = ROOT.parent.parent / "results" / "rngd_results.csv"
-if df.empty and saved.is_file():
-    st.info("원본 JSON이 없어 2026.12.29에 저장한 CSV를 표시합니다.")
+if saved.is_file() and (df.empty or st.radio("데이터 선택", ["저장한 CSV", "최신 JSON"], horizontal=True) == "저장한 CSV"):
+    st.info("2026.12.29에 저장한 CSV를 표시합니다.")
     df = pd.read_csv(saved, encoding="utf-8-sig", dtype={"date": str})
 if errors:
     st.warning(f"해석하지 못한 파일 {len(errors)}개 · "+", ".join(errors[:3]))

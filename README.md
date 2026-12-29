@@ -36,11 +36,15 @@ cd Ondevice_boot
 | RNGD Linux 서버 | [SDK → 서빙 → 벤치마크](./labs/gcu_rngd_ex/) | 할당된 NPU, 드라이버, Furiosa 런타임 |
 | 이전 실습 환경 | [기존 RNGD 실습](./20261228/practice/) · [일차별 RNGD 실습과 Hermes](./labs/gg1th_rngd_lab/) | 각 버전의 설정 파일과 디렉터리 이름 확인 |
 
+## 원격 실습 결과
+
+[LangGraph 실행 노트북 10개](./20261229/langgraph/README.md)에서 상태와 분기, 챗봇, 도구 호출, 웹 검색과 검증 과정을 확인할 수 있다. [벤치마크 실행 환경](./20261229/practice/README.md)에는 2회분의 측정 로그와 대시보드를 모았다.
+
 ## 측정 결과 다시 보기
 
 [실측 CSV](./20261229/results/rngd_results.csv)에는 Qwen3-VL-4B-Instruct의 동시 요청 수 7개 조건이 들어 있다. 입력과 출력 목표가 각각 1,024토큰일 때 동시 요청 1개에서 128개로 늘리자 전체 출력 처리량은 **103.90 → 2,656.87 tok/s**, 평균 응답 완료 시간은 **9.85 → 49.06초**로 늘었다.
 
-다음 명령으로 NPU 없이 저장한 결과를 볼 수 있다. 새 측정 로그가 있으면 대시보드가 해당 로그를 먼저 읽는다.
+다음 명령으로 NPU 없이 저장한 결과를 볼 수 있다. 대시보드에서 저장한 CSV와 최신 JSON을 선택할 수 있다.
 
 ```bash
 uv run --with streamlit --with pandas --with altair streamlit run 20261229/practice/dashboard_compare.py
