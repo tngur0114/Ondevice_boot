@@ -1,0 +1,49 @@
+﻿recipe,qid,유형,answerable,hit,refused,case,path,seconds,llm_calls,retries
+hybrid_rerank,l01,조문조회,True,1,True,D 과잉 거부,retrieve > rerank > generate,2.53,1,0
+hybrid_rerank,l02,조문조회,True,1,False,검색 성공,retrieve > rerank > generate,2.662,1,0
+hybrid_rerank,l03,조문조회,True,1,False,검색 성공,retrieve > rerank > generate,2.648,1,0
+hybrid_rerank,l04,정의,True,1,False,검색 성공,retrieve > rerank > generate,2.415,1,0
+hybrid_rerank,l05,정의,True,1,False,검색 성공,retrieve > rerank > generate,2.678,1,0
+hybrid_rerank,l06,정의,True,1,False,검색 성공,retrieve > rerank > generate,2.467,1,0
+hybrid_rerank,l07,기준·수치,True,1,False,검색 성공,retrieve > rerank > generate,2.306,1,0
+hybrid_rerank,l08,기준·수치,True,1,False,검색 성공,retrieve > rerank > generate,1.036,1,0
+hybrid_rerank,l09,기준·수치,True,1,False,검색 성공,retrieve > rerank > generate,2.291,1,0
+hybrid_rerank,l10,기준·수치,True,1,False,검색 성공,retrieve > rerank > generate,3.187,1,0
+hybrid_rerank,l11,기준·수치,True,1,False,검색 성공,retrieve > rerank > generate,2.035,1,0
+hybrid_rerank,l12,기준·수치,True,1,False,검색 성공,retrieve > rerank > generate,2.055,1,0
+hybrid_rerank,l13,위임·다중조문,True,1,False,검색 성공,retrieve > rerank > generate,2.399,1,0
+hybrid_rerank,l14,위임·다중조문,True,1,False,검색 성공,retrieve > rerank > generate,2.351,1,0
+hybrid_rerank,l15,위임·다중조문,True,1,False,검색 성공,retrieve > rerank > generate,3.181,1,0
+hybrid_rerank,l16,위임·다중조문,True,1,False,검색 성공,retrieve > rerank > generate,2.89,1,0
+hybrid_rerank,l17,제재,True,1,False,검색 성공,retrieve > rerank > generate,2.242,1,0
+hybrid_rerank,l18,제재,True,1,False,검색 성공,retrieve > rerank > generate,2.377,1,0
+hybrid_rerank,l19,제재,True,1,True,D 과잉 거부,retrieve > rerank > generate,3.794,1,0
+hybrid_rerank,l20,시행,True,0,True,A 검색 실패,retrieve > rerank > generate,2.197,1,0
+hybrid_rerank,l21,문서외,False,0,True,정상 거부,retrieve > rerank > generate,1.858,1,0
+hybrid_rerank,l22,문서외,False,0,True,정상 거부,retrieve > rerank > generate,2.279,1,0
+hybrid_rerank,l23,문서외,False,0,True,정상 거부,retrieve > rerank > generate,2.201,1,0
+hybrid_rerank,l24,문서외,False,0,True,정상 거부,retrieve > rerank > generate,1.957,1,0
+route,l01,조문조회,True,1,False,검색 성공,route_question > lookup > generate,0.024,2,0
+route,l02,조문조회,True,1,False,검색 성공,route_question > lookup > generate,2.328,2,0
+route,l03,조문조회,True,1,False,검색 성공,route_question > sanction > generate,3.38,2,0
+route,l04,정의,True,1,False,검색 성공,route_question > retrieve > rerank > generate,2.091,2,0
+route,l05,정의,True,1,False,검색 성공,route_question > retrieve > rerank > generate,2.015,2,0
+route,l06,정의,True,1,False,검색 성공,route_question > retrieve > rerank > generate,2.049,2,0
+route,l07,기준·수치,True,1,False,검색 성공,route_question > retrieve > rerank > generate,2.172,2,0
+route,l08,기준·수치,True,1,False,검색 성공,route_question > retrieve > rerank > generate,1.023,2,0
+route,l09,기준·수치,True,1,False,검색 성공,route_question > retrieve > rerank > generate,2.43,2,0
+route,l10,기준·수치,True,1,False,검색 성공,route_question > retrieve > rerank > generate,2.455,2,0
+route,l11,기준·수치,True,1,False,검색 성공,route_question > retrieve > rerank > generate,2.081,2,0
+route,l12,기준·수치,True,1,False,검색 성공,route_question > retrieve > rerank > generate,2.042,2,0
+route,l13,위임·다중조문,True,1,False,검색 성공,route_question > retrieve > rerank > generate,2.047,2,0
+route,l14,위임·다중조문,True,1,False,검색 성공,route_question > retrieve > rerank > generate,1.982,2,0
+route,l15,위임·다중조문,True,1,False,검색 성공,route_question > retrieve > rerank > generate,2.046,2,0
+route,l16,위임·다중조문,True,1,False,검색 성공,route_question > retrieve > rerank > generate,2.491,2,0
+route,l17,제재,True,1,False,검색 성공,route_question > sanction > generate,3.164,2,0
+route,l18,제재,True,1,False,검색 성공,route_question > sanction > generate,3.331,2,0
+route,l19,제재,True,1,True,D 과잉 거부,route_question > sanction > generate,2.912,2,0
+route,l20,시행,True,0,True,A 검색 실패,route_question > retrieve > rerank > generate,2.513,2,0
+route,l21,문서외,False,0,True,정상 거부,route_question > sanction > generate,2.984,2,0
+route,l22,문서외,False,0,True,정상 거부,route_question > refuse,0.013,1,0
+route,l23,문서외,False,0,True,정상 거부,route_question > refuse,1.262,1,0
+route,l24,문서외,False,0,True,정상 거부,route_question > retrieve > rerank > generate,2.401,2,0

@@ -198,3 +198,9 @@ uv run python -m rag_app.evaluate --k 4 --rerank
 | [05 챗봇](./practice/3.langgraph_basic/05_langgraph_llm_chatbot.ipynb) · [06 도구 에이전트](./practice/3.langgraph_basic/06_langgraph_tool_agent.ipynb) | 대화 상태를 기억하는 챗봇과 모델이 도구를 선택하는 ReAct 예제 |
 | [07-1 검색](./practice/3.langgraph_basic/07-1_langgraph_tavily_search_basic.ipynb) · [07-2 보고서](./practice/3.langgraph_basic/07-2_langgraph_tavily_report_pipeline.ipynb) | Tavily 검색 결과를 정리하고 뉴스 보고서를 생성하는 과정 |
 | [07-3 검증](./practice/3.langgraph_basic/07-3_langgraph_tavily_advanced_loop.ipynb) · [07-4 요약](./practice/3.langgraph_basic/07-4_langgraph_tavily_summary_loop.ipynb) | 결과가 부족하면 검색어를 바꿔 재검색하는 흐름과 기사별 요약 노드 |
+
+## 8. 검색 방식별 결과 비교하기
+
+[실습 환경과 오류별 점검표](./practice/README.md)를 기준으로 모델 호출과 Chroma 검색을 먼저 확인한다. [추가 평가 실습](../labs/langgraph_modular_rag/2.rag_evaluation/)에서 검색 전략을 비교할 때는 질문 목록과 정답 근거, 반환 문서 수를 고정한다. 정답 문서가 처음 등장한 순위와 최종 답변이 인용한 문서를 따로 기록하면 검색 개선이 답변 개선으로 이어졌는지 확인할 수 있다.
+
+표·이미지가 포함된 문서에는 [Docling 파싱](../labs/langgraph_modular_rag/3.docling_fire_inspection_pbl/), 법령의 조문 단위 검색에는 [Modular RAG](../labs/langgraph_modular_rag/5.modular_rag_law_pbl/)를 적용해 볼 수 있다. 이 예제들은 별도 환경에서 Qdrant를 사용하므로 [환경 준비](../labs/README.md#4-modular-rag와-agentic-rag)부터 진행한다.

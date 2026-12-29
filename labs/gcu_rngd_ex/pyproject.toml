@@ -1,0 +1,31 @@
+[project]
+name = "rngd-lab"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "aiohttp>=3.14.5",
+    "datasets>=5.2.0",
+    "furiosa-llm>=2026.4.0",
+    "grandalf>=0.8",
+    "httpx>=0.28.1",
+    "ipykernel>=7.4.0",
+    "langchain>=1.4.6",
+    "langchain-openai>=1.7.2",
+    "langchain-tavily>=0.2.18",
+    "langgraph>=1.2.16",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "pandas>=3.0.6",
+    "plotly>=7.1.0",
+    "python-dotenv>=1.2.4",
+    "requests==2.32.2",
+    "rich>=15.0.0",
+    "streamlit>=1.66.0",
+    "tavily>=1.1.0",
+]
+[tool.uv]
+# furiosa-llm 2026.4.0이 requests==2.32.2를 요구하므로 langchain-tavily에도 같은 버전을 쓴다.
+override-dependencies = ["requests==2.32.2"]
+environments = [
+    "sys_platform == 'linux' and platform_machine == 'x86_64'"
+]

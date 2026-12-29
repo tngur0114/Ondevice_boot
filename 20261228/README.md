@@ -154,3 +154,7 @@ furiosa-llm version
 | [4_benchmark_test](./practice/4_benchmark_test/) | 동시 요청과 Prefix Cache 비교, 예시 CSV, 시각화 및 대시보드 |
 | [4_fxb_ex](./practice/4_fxb_ex/) | Furiosa 실행 번들 정보와 호환성, 캐시 상태 확인 |
 | [5_nup_agent](./practice/5_nup_agent/) | 순차·하이브리드 다중 에이전트와 Supervisor 기반 작업 분배 |
+
+## 8. 원격 접속 후 이어서 할 실습
+
+[기존 환경 안내](./practice/README.md)와 [현재 실습본](../labs/gcu_rngd_ex/)의 폴더 번호가 다르다. 현재 실습본의 SDK 코드는 `1_furiosa_sdk/.env`를 읽는다. [장치 설정 예시](../labs/gcu_rngd_ex/1_furiosa_sdk/.env.sample)를 복사한 뒤 배정받은 NPU 번호를 설정한다. [직접 추론과 API 실행 순서](../labs/README.md#5-rngd-실습-순서)에 따라 단일 요청을 먼저 확인한 뒤 배치 크기와 샘플링 설정을 바꿔 본다.

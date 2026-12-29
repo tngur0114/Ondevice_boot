@@ -1,0 +1,25 @@
+# LangGraph 기반 Modular RAG 설계(40H) - Qdrant 서버
+#
+# 실행   : docker compose up -d
+# 상태   : docker compose ps
+# 중지   : docker compose stop
+# 대시보드: http://127.0.0.1:6333/dashboard
+#
+# 이미지 버전을 고정해 수강생 전원이 같은 서버를 쓴다.
+# qdrant-client(파이썬)도 같은 minor 버전(1.20.x)으로 맞춘다.
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    container_name: qdrant-modular-rag
+    restart: unless-stopped
+    ports:
+      - "6333:6333"   # REST API, 대시보드
+      - "6334:6334"   # gRPC
+    volumes:
+      - qdrant_storage:/qdrant/storage       # 컬렉션 데이터 (컨테이너를 지워도 유지)
+      - qdrant_snapshots:/qdrant/snapshots   # 서버 측 스냅샷
+
+volumes:
+  qdrant_storage:
+  qdrant_snapshots:

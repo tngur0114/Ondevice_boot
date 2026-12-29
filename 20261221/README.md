@@ -234,3 +234,7 @@ ollama run qwen3:4b --verbose
 | [react_basic/src/](./local_llm_basic/react_basic/src/) | `main.jsx`와 `App.jsx`에서 화면을 구성하고 Header·Greeting·Counter 컴포넌트로 속성 전달과 상태 변경을 보여 주는 예제 |
 | [react_basic/](./local_llm_basic/react_basic/) | HTML 진입점, 아이콘, 이미지, npm 의존성 및 Vite·ESLint 설정 |
 | [pyproject.toml](./local_llm_basic/pyproject.toml) · [uv.lock](./local_llm_basic/uv.lock) · [.gitignore](./local_llm_basic/.gitignore) | Python 프로젝트 의존성, 설치 버전과 Git 추적 제외 규칙 |
+
+## 11. 원본 예제로 다시 실행하기
+
+[강의 예제의 설치 안내](./local_llm_basic/README.md)와 [실행 순서](../labs/README.md#2-ollama와-웹-앱)를 함께 사용한다. 원본 첫 스크립트는 `exaone3.5:2.4b`를 요청한다. 위 Qwen 실습 결과와 비교할 때는 모델 이름과 양자화 방식, 입력 문장을 기록한다. 모델을 바꿔 비교할 때에는 첫 호출의 로딩 시간과 이후 생성 시간을 구분한다.

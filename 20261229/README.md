@@ -178,3 +178,9 @@ uv run --with streamlit --with pandas --with altair streamlit run practice/dashb
 | [3_npu_api](./practice/3_npu_api/) | 강사님 서버 설정과 포트 점검, 모델 실행 예제 |
 | [4_benchmark_test](./practice/4_benchmark_test/) | 별도 비교 실습용 예제. 01은 NPU 확인, 02는 메트릭 조회, 03은 동시 요청 측정, 04는 프리픽스 캐시 비교, 05는 결과 시각화, 06은 대시보드 실행 |
 | [공통 함수](./practice/4_benchmark_test/day04_common.py) 및 [프롬프트](./practice/4_benchmark_test/data/benchmark_prompts.json) | 비교 예제의 설정과 요청 데이터. 위 측정표는 `script_run.sh`로 얻은 결과만 사용 |
+
+## 7. 같은 결과를 다른 실험과 비교할 때
+
+[강의용 벤치마크 전체 예제](../labs/gcu_rngd_ex/4_benchmark_test/)에는 동시 요청 실험과 프리픽스 캐시 실험용 CSV가 포함돼 있다. 이 수업에서 얻은 [실측 CSV](./results/rngd_results.csv)는 Qwen3-VL-4B-Instruct로 입력·출력 길이를 1,024토큰에 맞춘 결과다. 예제 결과를 합산하기 전에 모델, 토큰 길이, 요청 건수와 동시 요청 수가 같은지 확인한다.
+
+[프리픽스 캐시 비교 절차](../labs/README.md#동시-요청과-프리픽스-캐시)에서는 같은 접두사의 재사용 여부와 첫 토큰 지연을 비교한다. `--mode` 인자는 실험 조건을 구분하며 실제 캐시 활성화 여부는 서버에서 확인한다.
